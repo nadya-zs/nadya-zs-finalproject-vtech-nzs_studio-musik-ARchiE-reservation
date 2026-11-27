@@ -1,0 +1,8 @@
+$kind: http-request
+name: 4. READ - Filter Status Reservasi
+description: ""
+url: http://localhost:3000/api/reservations?status=pending
+method: GET
+queryParams:
+  status: pending
+order: 3000

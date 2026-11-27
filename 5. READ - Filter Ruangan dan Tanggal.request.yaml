@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/reservations?room=Regular Room&date=2026-12-05
+method: GET
+queryParams:
+  room: Regular Room
+  date: 2026-12-05
+order: 8000

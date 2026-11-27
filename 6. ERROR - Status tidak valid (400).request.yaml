@@ -1,0 +1,7 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/reservations?status=selesai
+method: GET
+queryParams:
+  status: selesai
+order: 7000

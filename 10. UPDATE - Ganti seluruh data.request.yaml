@@ -1,0 +1,22 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/reservations/6b0956624031a6e31fc5a660
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \  \"customerName\": \"Sinta\",\r
+
+    \  \"phone\": \"08111111111\",\r
+
+    \  \"room\": \"Regular Room\",\r
+
+    \  \"date\": \"2026-12-05\",\r
+
+    \  \"startTime\": \"11:00\",\r
+
+    \  \"endTime\": \"12:00\"\r
+
+    }"
+order: 10000

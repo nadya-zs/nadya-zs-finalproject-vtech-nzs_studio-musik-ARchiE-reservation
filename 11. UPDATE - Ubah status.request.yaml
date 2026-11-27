@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://localhost:3000/api/reservations/6b0956624031a6e31fc5a660
+method: PATCH
+body:
+  type: json
+  content: '{ "status": "confirmed" }'
+order: 11000

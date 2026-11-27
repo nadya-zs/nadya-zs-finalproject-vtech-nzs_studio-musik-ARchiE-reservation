@@ -1,0 +1,305 @@
+{
+  "info": {
+    "name": "Studio Musik ARchiE API",
+    "description": "Pengujian REST API Sistem Reservasi Studio Musik (Express + MongoDB).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. CREATE - Membuat Reservasi Ruangan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Budi\",\n  \"phone\": \"08123456789\",\n  \"room\": \"Band Room\",\n  \"date\": \"2026-12-05\",\n  \"startTime\": \"14:00\",\n  \"endTime\": \"16:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. READ - Melihat Semua Reservasi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. READ - Filter Ruangan Reservasi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations?room=Band Room",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ],
+          "query": [
+            {
+              "key": "room",
+              "value": "Band Room"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. READ - Filter Status Reservasi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations?status=pending",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "pending"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. READ - Filter Ruangan dan Tanggal",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations?room=Regular Room&date=2026-12-05",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ],
+          "query": [
+            {
+              "key": "room",
+              "value": "Regular Room"
+            },
+            {
+              "key": "date",
+              "value": "2026-12-05"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. ERROR - Status tidak valid (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations?status=selesai",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "selesai"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "7. READ - Filter berdasarkan ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "{{reservationId}}"
+          ]
+        },
+        "description": "Isi variabel reservationId dengan _id asli dari hasil GET semua reservasi."
+      }
+    },
+    {
+      "name": "8. ERROR - Format id tidak valid (400)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/123",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "123"
+          ]
+        }
+      }
+    },
+    {
+      "name": "9. ERROR - Reservasi tidak ditemukan (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/000000000000000000000000",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "000000000000000000000000"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10. UPDATE - Ganti seluruh data",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "{{reservationId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Sinta\",\n  \"phone\": \"08111111111\",\n  \"room\": \"Regular Room\",\n  \"date\": \"2026-12-05\",\n  \"startTime\": \"11:00\",\n  \"endTime\": \"12:00\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Isi variabel reservationId dengan _id asli dari hasil GET semua reservasi."
+      }
+    },
+    {
+      "name": "11. UPDATE - Ubah status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "{{reservationId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"confirmed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Isi variabel reservationId dengan _id asli dari hasil GET semua reservasi."
+      }
+    },
+    {
+      "name": "12. DELETE - Hapus reservasi",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reservations/{{reservationId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reservations",
+            "{{reservationId}}"
+          ]
+        },
+        "description": "Isi variabel reservationId dengan _id asli dari hasil GET semua reservasi."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "reservationId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
